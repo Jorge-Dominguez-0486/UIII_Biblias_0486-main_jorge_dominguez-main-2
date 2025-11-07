@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="alert alert-danger text-center shadow">
+        <h3>¿Estás seguro de eliminar el pedido #{{ pedido.id }}?</h3>
+        <p>Cliente: {{ pedido.cliente.nombre }} {{ pedido.cliente.apellido }}</p>
+        <p>Total: ${{ pedido.total_neto }}</p>
+
+        <a href="{% url 'ver_pedido' %}" class="btn btn-secondary">Cancelar</a>
+
+        <a href="{% url 'borrar_pedido' pedido.id %}" class="btn btn-danger">
+            Borrar
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

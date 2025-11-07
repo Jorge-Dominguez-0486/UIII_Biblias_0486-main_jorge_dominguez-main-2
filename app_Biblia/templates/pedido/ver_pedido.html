@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Lista de Pedidos</h2>
+
+    <a href="{% url 'agregar_pedido' %}" class="btn btn-primary mb-3">
+        Agregar Pedido
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Método Pago</th>
+                <th>Estado</th>
+                <th>Total</th>
+                <th>Fecha/Hora</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in pedidos %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.cliente.nombre }} {{ p.cliente.apellido }}</td>
+                <td>{{ p.metodo_pago }}</td>
+                <td>{{ p.estado_pedido }}</td>
+                <td>${{ p.total_neto }}</td>
+                <td>{{ p.fecha_hora }}</td>
+
+                <td>
+                    <a href="{% url 'actualizar_pedido' p.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'borrar_pedido' p.id %}" class="btn btn-danger btn-sm">Borrar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
